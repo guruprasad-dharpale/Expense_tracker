@@ -1,0 +1,9 @@
+<%= form_with model: @expense do |f| %>
+  <%= f.label :title %> <%= f.text_field :title %>
+  <%= f.label :amount %> <%= f.number_field :amount %>
+  <%= f.label :category %> <%= f.text_field :category %>
+  <%= f.label :date %> <%= f.date_field :date %>
+
+    <%= f.submit "Update Expense" %>
+<% end %>
+<%= link_to "back", expenses_path%>

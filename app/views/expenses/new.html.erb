@@ -1,0 +1,258 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --soft: #f5f3ef;
+    --card: #ffffff;
+    --accent: #c0392b;
+    --muted: #8a8a9a;
+    --border: #e8e4de;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--soft);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .form-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 60px 24px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    margin-bottom: 36px;
+    transition: color 0.15s;
+  }
+
+  .back-link:hover { color: var(--ink); }
+  .back-link::before { content: '←'; font-size: 1rem; }
+
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .form-header {
+    padding: 36px 40px 28px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .form-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+
+  .form-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .form-header p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 300;
+  }
+
+  .form-body {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+  }
+
+  .field input,
+  .field select {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--soft);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+  }
+
+  .field input:focus,
+  .field select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+    background: #fff;
+  }
+
+  .field input::placeholder { color: #bbb; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-footer {
+    padding: 24px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #faf9f7;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 11px 26px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-cancel {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-cancel:hover { color: var(--ink); border-color: var(--ink); }
+
+  .btn-submit {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-submit:hover {
+    background: #a93226;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(192,57,43,0.3);
+  }
+
+  .error-box {
+    background: #fdf2f2;
+    border: 1px solid #f5c6c6;
+    border-radius: 8px;
+    padding: 14px 18px; 
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+
+  .error-box ul { padding-left: 16px; margin-top: 4px; }
+  .error-box li { margin-top: 4px; }
+</style>
+
+<div class="form-wrapper">
+  <!--
+  <% if @expense.errors.any? %>
+  <div class="errors">
+    <h3>Please fix these errors:</h3>
+    <ul>
+      <% @expense.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+-->
+
+<%# //////////////////////////////////////////////////////////// %>
+  <%= link_to "Back to Expenses", expenses_path, class: "back-link" %>
+
+  <div class="form-card">
+    <div class="form-header">
+      <h1>New Expense</h1>
+      <p>Fill in the details to record a new expense</p>
+    </div>
+
+    <%= form_with model: @expense, local: true do |f| %>
+      <div class="form-body">
+
+        <% if @expense.errors.any? %>
+          <div class="error-box">
+            <strong><%= @expense.errors.count %> error(s) prevented this form from saving:</strong>
+            <ul>
+              <% @expense.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="field">
+          <%= f.label :title %>
+          <%= f.text_field :title, placeholder: "e.g. Grocery run" %>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <%= f.label :amount %>
+            <%= f.number_field :amount, placeholder: "0.00" %>
+            <% if @expense.amount.to_i <0  %>
+              <div class="error-box">
+                 <strong>cant be less that 0</strong>
+              </div>
+              <%end%>
+          </div>
+          <div class="field">
+            <%= f.label :date %>
+            <%= f.date_field :date %>
+          </div>
+        </div>
+
+        <div class="field">
+          <%= f.label :category %>
+          <%= f.text_field :category, placeholder: "e.g. Food, Travel, Bills" %>
+        </div>
+
+      </div>
+
+      <div class="form-footer">
+        <%= link_to "Cancel", expenses_path, class: "btn btn-cancel" %>
+        <%= f.submit "Save Expense", class: "btn btn-submit" %>
+      </div>
+    <% end %>
+  </div>
+</div>
