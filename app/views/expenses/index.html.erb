@@ -215,9 +215,12 @@
     <p>Track and manage all your spending</p>
   </div>
   <%= link_to "+ New Expense", new_expense_path, class: "btn-new" %>
+            <%= link_to "Sign-out", destroy_user_session_path,data: { turbo_method: :delete },  class: "btn btn-delete" %>
+
 </div>
   </div>
 <div class="amount-value">Total: <%=@total%></div>
+
   <div class="expense-list">
     <% if @expenses.any? %>
       <% @expenses.each do |expense| %>

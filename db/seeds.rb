@@ -7,3 +7,12 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+10.times do
+  Expense.create!(
+    title: "Food",
+    amount: 100,
+    category: "Daily",
+    date: Date.today,
+    user_id:4
+  )
+end

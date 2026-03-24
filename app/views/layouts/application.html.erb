@@ -21,9 +21,47 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
+    <style>
+      .flash-notice {
+        position: fixed;
+  background: #d4edda;
+  color: #155724;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 10px;
+}
+
+.flash-alert {
+  position: fixed;
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 10px;
+}
+    </style>
   </head>
 
   <body>
+      <% if notice %>
+    <div class="flash-notice"><%= notice %></div>
+  <% end %>
+  <% if alert %>
+    <div class="flash-alert"><%= alert %></div>
+  <% end %>
     <%= yield %>
   </body>
 </html>
+<script>
+  setTimeout(function() {
+    let flash = document.querySelectorAll('.flash-notice, .flash-alert');
+    flash.forEach(function(el) {
+      el.style.transition = 'opacity 0.5s ease';
+      el.style.opacity = '0';
+      setTimeout(function() {
+        el.remove();
+      }, 500);
+    });
+  }, 1000);
+</script>
